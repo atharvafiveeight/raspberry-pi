@@ -1,0 +1,10 @@
+#!/bin/bash
+PID=($(pgrep -f '^/bin/bash .*autoclicker'))
+if [ ${#PID[@]} -gt 1 ]; then
+	kill ${PID[@]}
+else
+	while true; do
+		xdotool click --delay 1 1
+		sleep 0.008 
+	done
+fi
